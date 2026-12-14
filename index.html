@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Self-Block Diffusion for Sequence Modeling</title>
+    <meta name="description" content="Self-Block Diffusion uses chunk-local clean context and shared final-layer keys and values to retain more history within a fixed cache budget.">
+    <meta name="citation_title" content="Self-Block Diffusion for Sequence Modeling">
+    <meta name="citation_author" content="Gu, Jiuxiang">
+    <meta name="citation_author" content="Xu, Wenzhuo">
+    <meta name="citation_author" content="Shi, Jing">
+    <meta name="citation_author" content="Kuen, Jason">
+    <meta name="citation_publication_date" content="2026/12/13">
+    <meta name="citation_pdf_url" content="https://gujiuxiang.github.io/selfblock/paper.pdf">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Self-Block Diffusion for Sequence Modeling">
+    <meta property="og:description" content="A block diffusion architecture that keeps nearby context clean and shares final-layer keys and values for distant history.">
+    <meta property="og:url" content="https://gujiuxiang.github.io/selfblock/">
+    <meta property="og:image" content="https://gujiuxiang.github.io/selfblock/figures/architecture.webp">
+    <link rel="canonical" href="https://gujiuxiang.github.io/selfblock/">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav class="shell nav" aria-label="Page navigation">
+        <a class="wordmark" href="#main">
+          <span class="wordmark-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          SelfBlock
+        </a>
+        <div class="nav-links">
+          <a href="#figure">Figures</a>
+          <a href="#abstract">Abstract</a>
+          <a href="#cite">Cite</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="paper-title">
+        <div class="shell hero-inner">
+          <p class="report-label">Technical report <span aria-hidden="true">·</span> December 2026</p>
+          <h1 id="paper-title">Self-Block Diffusion <span>for Sequence Modeling</span></h1>
+          <ul class="authors" aria-label="Authors">
+            <li>Jiuxiang Gu<sup>1</sup></li>
+            <li>Wenzhuo Xu<sup>2</sup></li>
+            <li>Jing Shi<sup>1</sup></li>
+            <li>Jason Kuen<sup>1</sup></li>
+          </ul>
+          <p class="affiliations"><span><sup>1</sup> Adobe Research</span><span><sup>2</sup> Carnegie Mellon University</span></p>
+          <a class="paper-link" href="paper.pdf">Read the paper <span class="paper-link-detail">PDF</span><span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <div class="shell content">
+        <figure class="architecture" id="figure" aria-labelledby="architecture-caption">
+          <div class="figure-image">
+            <a href="figures/architecture.webp" aria-label="Open Figure 1 at full resolution">
+              <img src="figures/architecture.webp" width="1900" height="760" alt="Four attention diagrams comparing Transformer, LastKV, BD3LM, and SelfBlock. SelfBlock combines clean nearby history with shared final-layer denoiser keys and values for distant chunks.">
+            </a>
+          </div>
+          <figcaption id="architecture-caption"><strong>Figure 1.</strong> Attention and gradient paths for Transformer, LastKV, BD3LM, and SelfBlock. Solid arrows show KV reads and dashed arrows trace gradients.</figcaption>
+        </figure>
+
+        <figure class="architecture" aria-labelledby="masks-caption">
+          <div class="figure-image">
+            <a href="figures/attention-masks.webp" aria-label="Open Figure 2 at full resolution">
+              <img src="figures/attention-masks.webp" width="2013" height="542" alt="Attention masks for BD3LM, LastKV, and SelfBlock, with masked positions in gray.">
+            </a>
+          </div>
+          <figcaption id="masks-caption"><strong>Figure 2.</strong> SelfBlock’s clean writer operates within each chunk. Its noisy reader combines nearby clean KV with shared final-layer KV from older chunks.</figcaption>
+        </figure>
+
+        <section class="reading-section" id="abstract" aria-labelledby="abstract-title">
+          <h2 id="abstract-title">Abstract</h2>
+          <p>Block diffusion denoises tokens in parallel within each block and generates blocks in sequence. Many existing block diffusion language models condition noisy blocks on a clean prefix through dual-stream training and cache historical keys and values (KV) at each layer during generation. Self-Block Diffusion (SelfBlock) uses separate KV sources for nearby and distant history. A chunk-local context encoder processes unmasked tokens independently within each chunk, supplying KV for completed blocks in the current chunk and for the entire preceding chunk. While predicting masked tokens, the denoiser writes final-layer KV that all reader layers share when attending to distant chunks. These distant states can carry context from before the chunk that produced them. Both clean and noisy views traverse the backbone during training. Restricting clean attention to each chunk reduces the number of query–key pairs. The denoiser writes distant KV from randomly masked reference text during training, while generation reuses the KV computed just before each sampled block’s final reveal. With the query, mask and other KV fixed, the upper bound on a head’s response to replacing distant clean KV scales with the KV discrepancy and the attention mass on distant tokens. At a tight cache budget, SelfBlock retains more history and achieves lower held-out denoising loss, while the largest budgets favor BD3LM. These findings suggest that SelfBlock could make block diffusion more practical for long-context applications where cache memory limits how much prior text a model can retain.</p>
+        </section>
+
+        <section class="reading-section" id="cite" aria-labelledby="cite-title">
+          <h2 id="cite-title">Cite this report</h2>
+          <p>Jiuxiang Gu, Wenzhuo Xu, Jing Shi, and Jason Kuen. <cite>Self-Block Diffusion for Sequence Modeling.</cite> Technical report, 2026.</p>
+          <details>
+            <summary>BibTeX</summary>
+            <pre><code>@misc{gu2026selfblock,
+  title  = {Self-Block Diffusion for Sequence Modeling},
+  author = {Gu, Jiuxiang and Xu, Wenzhuo and Shi, Jing and Kuen, Jason},
+  year   = {2026},
+  note   = {Technical report},
+  url    = {https://gujiuxiang.github.io/selfblock/}
+}</code></pre>
+          </details>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="shell footer-inner"><span>SelfBlock</span><a href="paper.pdf">Paper PDF <span aria-hidden="true">↗</span></a></div>
+    </footer>
+  </body>
+</html>

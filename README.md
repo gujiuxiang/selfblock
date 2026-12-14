@@ -8,6 +8,8 @@
 
 <p><sup>1</sup> Adobe Research &nbsp;·&nbsp; <sup>2</sup> Carnegie Mellon University</p>
 
+<p><a href="paper.pdf"><strong>Technical Report (PDF)</strong></a> &nbsp;·&nbsp; <a href="https://gujiuxiang.github.io/selfblock/">Project Page</a></p>
+
 </div>
 
 [![KV reads and gradient paths for Transformer, LastKV, BD3LM, and SelfBlock](figures/architecture.webp)](figures/architecture.webp)
