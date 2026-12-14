@@ -10,6 +10,10 @@
 
 </div>
 
+[![KV reads and gradient paths for Transformer, LastKV, BD3LM, and SelfBlock](figures/architecture.webp)](figures/architecture.webp)
+
+**Figure 1. Architecture.** Solid arrows show KV reads, and dashed arrows show where gradients flow.
+
 ## Overview
 
 Block diffusion denoises tokens in parallel within each block and generates blocks sequentially. SelfBlock changes how the denoiser accesses earlier tokens, using two sources of attention keys and values (KV).
@@ -18,6 +22,12 @@ Block diffusion denoises tokens in parallel within each block and generates bloc
 - **Distant history.** During generation, all reader layers share the final-layer KV computed just before each earlier block’s final reveal.
 
 In the reported experiments, SelfBlock retained more history and achieved lower held-out denoising loss than BD3LM at a tight cache budget. BD3LM achieved lower loss at the largest budgets tested.
+
+## Attention Masks
+
+[![Attention masks for BD3LM, LastKV, and SelfBlock, with masked positions in gray](figures/attention-masks.webp)](figures/attention-masks.webp)
+
+**Figure 2. Attention masks.** SelfBlock’s clean writer operates within each chunk. Its noisy reader combines nearby clean KV with shared final-layer KV from older chunks. Gray cells are masked.
 
 ## Citation
 
